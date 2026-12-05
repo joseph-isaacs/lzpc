@@ -117,7 +117,10 @@ fn parse_args() -> Result<Option<Cli>, String> {
                     .parse::<u32>()
                     .map_err(|_| format!("invalid --chunk-size value: {v}"))?;
             }
-            s if s.starts_with('-') && s.len() >= 2 && s[1..].bytes().all(|b| b.is_ascii_digit()) => {
+            s if s.starts_with('-')
+                && s.len() >= 2
+                && s[1..].bytes().all(|b| b.is_ascii_digit()) =>
+            {
                 let n = s[1..]
                     .parse::<u8>()
                     .map_err(|_| format!("invalid level flag: {s}"))?;
@@ -164,8 +167,8 @@ fn open_output(path: &Path, force: bool) -> Result<BufWriter<File>, String> {
             path.display()
         ));
     }
-    let f = File::create(path)
-        .map_err(|e| format!("failed to create '{}': {e}", path.display()))?;
+    let f =
+        File::create(path).map_err(|e| format!("failed to create '{}': {e}", path.display()))?;
     Ok(BufWriter::new(f))
 }
 
@@ -224,20 +227,21 @@ fn run(cli: &Cli) -> Result<(), String> {
                 )),
                 None => Box::new(BufReader::new(io::stdin())),
             };
-            let writer: Box<dyn Write> = if cli.stdout || (cli.input.is_none() && cli.output.is_none()) {
-                Box::new(BufWriter::new(io::stdout()))
-            } else {
-                let out_path = if let Some(p) = &cli.output {
-                    p.clone()
+            let writer: Box<dyn Write> =
+                if cli.stdout || (cli.input.is_none() && cli.output.is_none()) {
+                    Box::new(BufWriter::new(io::stdout()))
                 } else {
-                    let inp = cli
-                        .input
-                        .as_deref()
-                        .ok_or_else(|| "missing input path".to_string())?;
-                    default_output_path(inp, Mode::Compress)?
+                    let out_path = if let Some(p) = &cli.output {
+                        p.clone()
+                    } else {
+                        let inp = cli
+                            .input
+                            .as_deref()
+                            .ok_or_else(|| "missing input path".to_string())?;
+                        default_output_path(inp, Mode::Compress)?
+                    };
+                    Box::new(open_output(&out_path, cli.force)?)
                 };
-                Box::new(open_output(&out_path, cli.force)?)
-            };
             let mut fw = FrameWriter::new(writer, opts).map_err(|e| e.to_string())?;
             let raw_bytes = io::copy(&mut reader, &mut fw).map_err(|e| e.to_string())?;
             let _ = fw.finish().map_err(|e| e.to_string())?;

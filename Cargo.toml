@@ -11,6 +11,7 @@ edition = "2024"
 rust-version = "1.91"
 
 [dependencies]
+# Local sibling checkout until `lz` is published to crates.io via release-plz.
 lz = { path = "../lz" }
 
 [lints.rust]

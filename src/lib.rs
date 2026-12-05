@@ -63,7 +63,8 @@ mod tests {
 
     #[test]
     fn roundtrip_all_levels_and_empty() {
-        let payload = b"{\"event\":\"page_view\",\"path\":\"/docs/lzpc\",\"ok\":true}\n".repeat(400);
+        let payload =
+            b"{\"event\":\"page_view\",\"path\":\"/docs/lzpc\",\"ok\":true}\n".repeat(400);
         for n in 1..=11u8 {
             let level = level_from_number(n).expect("valid level");
             assert_eq!(level_to_number(level), n);
@@ -86,7 +87,11 @@ mod tests {
                 ..EncodeOptions::default()
             };
             let wire = compress_slice(&[], opts).expect("empty compress");
-            assert!(decompress_slice(&wire).expect("empty decompress").is_empty());
+            assert!(
+                decompress_slice(&wire)
+                    .expect("empty decompress")
+                    .is_empty()
+            );
             let info = inspect(&wire).expect("empty inspect");
             assert_eq!(info.total_raw_len, 0);
             assert_eq!(info.num_frames, 0);

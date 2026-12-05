@@ -133,7 +133,8 @@ impl<W: Write> Write for FrameWriter<W> {
         while consumed < buf.len() {
             let space = chunk_size - self.pending.len();
             let take = space.min(buf.len() - consumed);
-            self.pending.extend_from_slice(&buf[consumed..consumed + take]);
+            self.pending
+                .extend_from_slice(&buf[consumed..consumed + take]);
             consumed += take;
             if self.pending.len() == chunk_size {
                 self.flush_chunk()?;

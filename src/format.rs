@@ -398,8 +398,8 @@ pub fn decompress_slice(data: &[u8]) -> Result<Vec<u8>> {
     };
 
     let mut out = if let Some(total) = expected_total {
-        let cap = usize::try_from(total)
-            .map_err(|_| Error::format("decompressed size exceeds usize"))?;
+        let cap =
+            usize::try_from(total).map_err(|_| Error::format("decompressed size exceeds usize"))?;
         let mut v = Vec::new();
         v.try_reserve_exact(cap)
             .map_err(|_| Error::format("failed to allocate output buffer"))?;
