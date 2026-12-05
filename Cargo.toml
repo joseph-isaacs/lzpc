@@ -1,0 +1,38 @@
+[package]
+name = "lzpc"
+version = "0.1.0-unstable.1"
+description = "Seekable, streaming .lzpc compressed file format and CLI backed by lz and PIVCO"
+license = "Apache-2.0"
+repository = "https://github.com/joseph-isaacs/lzpc"
+readme = "README.md"
+keywords = ["compression", "lzpc", "lz77", "pivco", "cli"]
+categories = ["compression", "command-line-utilities"]
+edition = "2024"
+rust-version = "1.91"
+
+[dependencies]
+lz = { path = "../lz" }
+
+[lints.rust]
+warnings = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+missing_errors_doc = "allow"
+needless_range_loop = "allow"
+too_many_lines = "allow"
+if_then_some_else_none = "deny"
+mem_forget = "deny"
+or_fun_call = "deny"
+panic = "deny"
+same_name_method = "deny"
+self_named_module_files = "deny"
+tests_outside_test_module = "deny"
+unwrap_used = "deny"
+use_debug = "deny"
