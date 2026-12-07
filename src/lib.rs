@@ -87,10 +87,9 @@ mod tests {
                 ..EncodeOptions::default()
             };
             let wire = compress_slice(&[], opts).expect("empty compress");
-            assert!(
-                decompress_slice(&wire)
-                    .expect("empty decompress")
-                    .is_empty()
+            assert_eq!(
+                decompress_slice(&wire).expect("empty decompress"),
+                [] as [u8; 0]
             );
             let info = inspect(&wire).expect("empty inspect");
             assert_eq!(info.total_raw_len, 0);
