@@ -14,6 +14,9 @@ rust-version = "1.91"
 # Local sibling checkout until `lz` is published to crates.io via release-plz.
 lz = { path = "../lz" }
 
+[profile.release]
+lto = "thin"
+
 [lints.rust]
 warnings = "deny"
 unsafe_op_in_unsafe_fn = "deny"
