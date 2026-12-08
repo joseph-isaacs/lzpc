@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: lzpc
+      - uses: actions/checkout@v7
+        with:
+          repository: joseph-isaacs/lz
+          ref: ji/ultra-and-hardening
+          path: lz
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - working-directory: lzpc
+        run: cargo fmt --all -- --check
+      - working-directory: lzpc
+        run: cargo clippy --all-targets -- -D warnings
+      - working-directory: lzpc
+        run: cargo test --release
